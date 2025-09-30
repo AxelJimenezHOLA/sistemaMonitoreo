@@ -9,9 +9,12 @@ public class EstrategiaAnalisisEnergia implements EstrategiaAnalisis {
 
         double valor = sensor.getValor();
         if (valor > UMBRAL_ENERGIA) {
-            return new Alerta(sensor.getId(),
+            return new Alerta(
+                    sensor.getId(),
                     "💡 ALTO CONSUMO ENERGÉTICO: " + valor + " kW en " + sensor.getUbicacion(),
-                    NivelAlerta.ADVERTENCIA, new Date());
+                    NivelAlerta.ADVERTENCIA,
+                    new Date()
+            );
         }
         return null;
     }

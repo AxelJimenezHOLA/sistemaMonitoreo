@@ -32,8 +32,12 @@ public class NotificadorAlertas implements SujetoAlerta {
 
     @Override
     public void registrarObservador(ObservadorAlerta observador) {
-        observadores.add(observador);
-        System.out.println("👀 Observador registrado: " + observador.obtenerTipoObservador());
+        if (!observadores.contains(observador)) {
+            observadores.add(observador);
+            System.out.println("👀 Observador registrado: " + observador.obtenerTipoObservador());
+        } else {
+            System.out.println("⚠️ El observador ya estaba registrado: " + observador.obtenerTipoObservador());
+        }
     }
 
     @Override
@@ -57,5 +61,9 @@ public class NotificadorAlertas implements SujetoAlerta {
 
     public int obtenerCantidadObservadores() {
         return observadores.size();
+    }
+
+    public List<ObservadorAlerta> obtenerObservadores() {
+        return observadores;
     }
 }

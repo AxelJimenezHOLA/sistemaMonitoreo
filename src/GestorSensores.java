@@ -59,4 +59,32 @@ public class GestorSensores {
     public int obtenerCantidadSensores() {
         return sensores.size();
     }
+
+    public List<Sensor> obtenerSensoresPorTipo(String tipo) {
+        if (tipo == null || tipo.isEmpty()) {
+            return new ArrayList<>();
+        }
+        return sensores.values().stream()
+                .filter(s -> s.getTipo().equalsIgnoreCase(tipo))
+                .toList();
+    }
+
+    public void obtenerEstadisticas() {
+        if (sensores.isEmpty()) {
+            System.out.println("No hay sensores registrados en el sistema.");
+            return;
+        }
+
+        System.out.println("Estadísticas de sensores:");
+        for (Sensor sensor : sensores.values()) {
+            System.out.println("-----------------------------------");
+            System.out.println("ID: " + sensor.getId());
+            System.out.println("Tipo: " + sensor.getTipo());
+            System.out.println("Valor: " + sensor.getValor());
+            System.out.println("Ubicación: " + sensor.getUbicacion());
+            System.out.println("Última actualización: " + sensor.getUltimaActualizacion());
+        }
+        System.out.println("-----------------------------------");
+    }
+
 }
